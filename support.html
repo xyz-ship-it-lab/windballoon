@@ -1,1 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よくある質問 | WindBalloon</title>
+<style>
+  :root {
+    --bg: #f5f9fc;
+    --card-bg: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --accent: #3b82c4;
+    --border: #e2ecf3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+  .header {
+    text-align: center;
+    padding: 48px 20px 32px;
+  }
+  .header h1 {
+    font-size: 1.6rem;
+    margin: 0 0 8px;
+  }
+  .header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+  .category {
+    margin-bottom: 36px;
+  }
+  .category-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 14px;
+    padding-left: 2px;
+  }
+  details {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  summary {
+    padding: 16px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.98rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 1.3rem;
+    color: var(--accent);
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .answer {
+    padding: 0 18px 18px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+  .answer p {
+    margin: 0 0 10px;
+  }
+  .answer p:last-child { margin-bottom: 0; }
+  .answer .note {
+    font-size: 0.85rem;
+    color: #8a8a8a;
+  }
+  .answer .steps {
+    margin: 8px 0;
+    padding-left: 4px;
+  }
+  .answer .steps p {
+    margin: 0 0 6px;
+  }
+  .answer strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.8rem;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
 
+<div class="header">
+  <h1>🎈 よくある質問</h1>
+  <p>WindBalloonアプリについてのFAQ</p>
+</div>
+
+<div class="container">
+
+  <!-- 🎈 カテゴリー1: 風船・飛行について -->
+  <div class="category">
+    <h2 class="category-title">🎈 風船・飛行について</h2>
+
+    <details>
+      <summary>風船はどうやって動いているのですか？</summary>
+      <div class="answer">
+        <p>日本国内を飛んでいる間は、Open-Meteo社が提供する<strong>実際の気象データ(上空100m付近の風速・風向き、1時間ごと)</strong>をもとに移動しています。実在する風のデータで、その日その時間に本当に吹いていた風に乗って旅をしています。</p>
+        <p class="note">World(海外)モードで日本国外を飛んでいる間は、実際の気象APIではなく、場所・時間帯ごとに一貫性のあるシミュレート風データを使用しています。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>風船はどのくらいの期間、飛び続けられますか？</summary>
+      <div class="answer">
+        <p>出発してから最大<strong>7日間</strong>です。7日を超えると、その時点にいる場所に自動的に「到着」扱いとなり、旅が終了します。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>一時停止と再開はどう違いますか？</summary>
+      <div class="answer">
+        <p>一時停止中は、風船は移動しません。一時停止していた時間は、7日間の上限にはカウントされません。良さそうな風のタイミングを見計らって再開することができます。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Japanモードと Worldモードの違いは何ですか？</summary>
+      <div class="answer">
+        <p><strong>Japanモード</strong>は、風船が日本国内の範囲に限定されます。<strong>Worldモード</strong>に切り替えると、日本の外まで自由に飛んでいけるようになりますが、その代わり移動速度が2倍になります。</p>
+        <p class="note">モードの切り替えは、風船が飛行中・一時停止中は行えません。到着後、次の風船を飛ばす前に切り替えてください。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>同じ都道府県・国に続けて到着することはできますか？</summary>
+      <div class="answer">
+        <p>直前に到着した場所と同じ都道府県(または国)には、連続して受け取ることができません。風に乗って、いったん違う場所まで移動してからお試しください。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 🌸 カテゴリー2: 精霊・図鑑について -->
+  <div class="category">
+    <h2 class="category-title">🌸 精霊・図鑑について</h2>
+
+    <details>
+      <summary>精霊とは何ですか？</summary>
+      <div class="answer">
+        <p>風船が到着した先々に住んでいる、その土地ごとの精霊です。日本の47都道府県、世界195ヶ国、そして「秘密の場所」13箇所を含む、合計255体の精霊がいます。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>「秘密の場所」とは何ですか？</summary>
+      <div class="answer">
+        <p>北極点・赤道直下・エベレスト山頂など、通常の都道府県・国とは別枠の、特別な場所です。狙って近づかないとなかなか出会えない、レアな精霊たちです。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>星の数(親密度)は何を表していますか？</summary>
+      <div class="answer">
+        <p>同じ精霊に何度出会ったかを表しています。星3つ(最大)になると、UFOアイテムを1個プレゼントされます。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>海の上に到着した場合はどうなりますか？</summary>
+      <div class="answer">
+        <p>都道府県・国のどちらにも属さない海上に到着した場合は、「名も知らぬ海の精霊」として記録されます。図鑑には反映されませんが、旅の記録として履歴には残ります。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 💌 カテゴリー3: 文通機能について -->
+  <div class="category">
+    <h2 class="category-title">💌 文通機能について</h2>
+
+    <details>
+      <summary>「出会い」はどんな条件で発生しますか？</summary>
+      <div class="answer">
+        <p>以下の条件を、自分と相手の両方が満たしている必要があります。</p>
+        <p><strong>・出発から12時間以上経過している<br>
+        ・出発地点から100km以上移動している<br>
+        ・お互いの距離が5km以内(Worldモードの場合は50km以内)</strong></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>出会っても、なかなか文通が始まりません。</summary>
+      <div class="answer">
+        <p>出会いが成立しただけでは、まだ文通は始まりません。相手の詳細画面を開き、「文通してみる」ボタンを押してみましょう。<strong>お互いがこのボタンを押した時点で、初めて文通が成立</strong>します。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>「文通してみる」を押しても、相手から返事が来ません。</summary>
+      <div class="answer">
+        <p>「文通してみる」の意思表示は<strong>3日間</strong>有効です。3日以内に相手が反応しなかった場合、その意思表示は自動的に取り消され、他の相手に改めてアプローチできるようになります。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>送った手紙が、相手にすぐ届きません。</summary>
+      <div class="answer">
+        <p>手紙は、送信してから<strong>24時間後</strong>に相手に届く仕組みになっています。風に乗って手紙が運ばれていく、という世界観の演出です。また、自分が送った手紙がまだ届いていない間は、次の手紙を書くことができません。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>一度出会った相手と、もう一度出会うことはできますか？</summary>
+      <div class="answer">
+        <p>一度出会った相手とは、原則として再びマッチングの通知が届くことはありません。また、文通を「終了」した相手についても、以降は出会いの候補として表示されなくなります。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>文通を終了すると、相手に知らされますか？</summary>
+      <div class="answer">
+        <p>いいえ、通知は届きません。リストからスワイプして終了すると、相手に知らせることなく、静かにやり取りを終えることができます。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 🛍️ カテゴリー4: 課金・アイテムについて -->
+  <div class="category">
+    <h2 class="category-title">🛍️ 課金・アイテムについて</h2>
+
+    <details>
+      <summary>ブースト(移動速度アップ)は、どうやって切り替えますか？</summary>
+      <div class="answer">
+        <p>ショップでより速いプランを契約すると、自動的に元のプランから切り替わります(二重に課金されることはありません)。切り替えは、次に飛ばす風船から適用されます。すでに飛行中の風船には反映されませんのでご注意ください。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>ワープゾーンとUFOの違いは何ですか？</summary>
+      <div class="answer">
+        <p><strong>UFO</strong>は、これまでに訪れたことのある日本の都道府県の中から行き先を選べるアイテムです。<strong>ワープゾーン</strong>は、世界8拠点(訪問実績は問いません)へ移動でき、1日1回は無料、それ以上使うにはアイテムを消費します。Worldモード限定の機能です。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>アイテムはどうやって手に入りますか？</summary>
+      <div class="answer">
+        <p>ショップでの購入のほか、釣り竿(海上限定)・宝箱を使うことでも入手できます。また、精霊との親密度が★3になると、UFOが1個プレゼントされます。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ⚙️ カテゴリー5: その他 -->
+  <div class="category">
+    <h2 class="category-title">⚙️ その他</h2>
+
+    <details>
+      <summary>通知が届きません。</summary>
+      <div class="answer">
+        <p>iPhoneの「設定」アプリ ➔「通知」➔「WindBalloon」で、通知の許可がオンになっているかご確認ください。「出会い」「文通のリクエスト」の通知は、アプリを開いている間、またはアプリを起動した瞬間に検知される仕組みです。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>他のユーザーの風船が、地図に表示されません。</summary>
+      <div class="answer">
+        <p>地図には、直近12時間以内に更新された風船のうち、最大10件までが表示されます。しばらくアプリを開いていないユーザーの風船は、自動的に表示から外れます。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 📩 カテゴリー6: お問い合わせ -->
+  <div class="category">
+    <h2 class="category-title">📩 お問い合わせ</h2>
+    <p>ご不明な点やお気づきの点がございましたら、以下のメールアドレスまでお気軽にご連絡ください。</p>
+    <p><a href="mailto:ws.suzunoya@gmail.com" style="color: #3b82c4; font-weight: bold;">ws.suzunoya@gmail.com</a></p>
+    <p class="note">※サポートへのお問い合わせの際は、アプリの設定画面に表示されている「ユーザーID」をお伝えいただくとスムーズに対応できます。</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  WindBalloon
+</div>
+
+</body>
+</html>
