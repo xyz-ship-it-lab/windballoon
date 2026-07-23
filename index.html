@@ -56,128 +56,234 @@
             font-size: 13px;
             color: #999;
         }
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        .lang-switch button {
+            border: 1px solid #3d7dca;
+            background: #fff;
+            color: #3d7dca;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .lang-switch button.active {
+            background: #3d7dca;
+            color: #fff;
+        }
+        .en { display: none; }
+        body.lang-en .en { display: block; }
+        body.lang-en .en-inline { display: inline; }
+        body.lang-en .ja { display: none; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>プライバシーポリシー</h1>
-    <p>本アプリケーション「WindBalloon」（以下、「当アプリ」といいます）は、ユーザーの個人情報の保護を極めて重要と考え、以下の通りプライバシーポリシーを定めます。</p>
+    <div class="lang-switch">
+        <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
 
-    <h2>1. 当アプリの基本的な仕組み</h2>
-    <p>当アプリは、実在の気象データ（風向き・風速）をもとに、仮想の風船を飛ばして手紙を届けるエンターテインメントアプリです。風船は常に富士山山頂、または前回手紙が届いた地点から出発する仮想上の座標として管理されており、<strong>ユーザーの実際の現在地情報（GPS）を取得することはありません。</strong></p>
+    <!-- ============ プライバシーポリシー / Privacy Policy ============ -->
+    <h1 class="ja">プライバシーポリシー</h1>
+    <h1 class="en">Privacy Policy</h1>
 
-    <h2>2. 取得する情報および利用目的</h2>
-    <ul>
-        <li><strong>ニックネーム：</strong> ユーザーが任意に設定する表示名です。他のユーザーの地図上に、風船の位置とあわせて表示されます。氏名・メールアドレス等の個人情報とは無関係です。</li>
+    <p class="ja">本アプリケーション「WindBalloon」（以下、「当アプリ」といいます）は、ユーザーの個人情報の保護を極めて重要と考え、以下の通りプライバシーポリシーを定めます。</p>
+    <p class="en">This application "WindBalloon" (the "App") considers the protection of users' personal information to be of the utmost importance, and has established the following Privacy Policy.</p>
+
+    <h2><span class="ja">1. 当アプリの基本的な仕組み</span><span class="en">1. How the App Works</span></h2>
+    <p class="ja">当アプリは、気象データ（風向き・風速）をもとに、仮想の風船を飛ばして各地の精霊と出会うエンターテインメントアプリです。風船は常に富士山山頂、または前回精霊と出会った地点から出発する仮想上の座標として管理されており、<strong>ユーザーの実際の現在地情報（GPS）を取得することはありません。</strong></p>
+    <p class="en">The App is an entertainment app in which you launch a virtual balloon, guided by wind data (direction and speed), to meet spirits around the world. The balloon's position is always managed as a virtual coordinate starting from the summit of Mt. Fuji, or from wherever you last met a spirit. <strong>The App never collects your actual real-world location (GPS).</strong></p>
+
+    <h2><span class="ja">2. 取得する情報および利用目的</span><span class="en">2. Information We Collect and How It's Used</span></h2>
+    <ul class="ja">
+        <li><strong>ニックネーム・アバター（絵文字）・年代・趣味タグ・一言メッセージ：</strong> ユーザーが任意に設定するプロフィール情報です。他のユーザーの地図上に、風船の位置とあわせて表示されるほか、後述の「文通機能」で出会った相手にも表示されます。氏名・メールアドレス等の個人を特定できる情報とは無関係です。</li>
         <li><strong>匿名ID（Firebase Anonymous Authentication）：</strong> 他のユーザーと風船の位置情報を区別して表示するため、アプリ初回起動時に自動生成されます。氏名・メールアドレス等の個人情報とは一切紐付きません。</li>
-        <li><strong>仮想風船の位置情報：</strong> 実在の気象データをもとに計算された、仮想の風船の緯度経度です。ユーザーの実際の居場所を示すものではありません。この情報は、他のユーザーの地図上に風船の様子を表示するため、Firebase（Google LLC）のデータベースに保存されます。</li>
-        <li><strong>手紙の本文：</strong> ユーザーが風船に添えて書いた手紙の内容です。精霊からの返事を生成するため、当アプリのサーバー（Cloudflare Workers）を経由してGoogle Gemini APIに一時的に送信されます。サーバー上に保存されることはなく、返事の生成後は破棄されます。</li>
-        <li><strong>ゲーム内の進行状況（風船の状態、精霊図鑑の収集状況、アイテムの所持数など）：</strong> ユーザーの端末内にのみ保存され、当開発者が収集・閲覧することはありません。</li>
+        <li><strong>仮想風船の位置情報：</strong> 気象データをもとに計算された、仮想の風船の緯度経度です。ユーザーの実際の居場所を示すものではありません。この情報は、他のユーザーの地図上に風船の様子を表示するため、Firebase（Google LLC）のデータベースに保存されます。</li>
+        <li><strong>文通機能で送受信する手紙の本文：</strong> 一定の条件（距離・飛行時間）を満たして「出会った」ユーザー同士が、互いの同意のもとで送り合う、実際のメッセージです。当アプリのデータベース（Firebase）を経由して、相手ユーザーの端末に届けられます。内容について、当開発者が自動的に閲覧・利用することはありません。</li>
+        <li><strong>ゲーム内の進行状況（風船の状態、精霊図鑑の収集状況、アイテムの所持数、神経衰弱イベントの記録など）：</strong> 基本的にユーザーの端末内に保存されます。精霊図鑑の収集数（レベル表示用）のみ、ランキング表示・地図表示のため、Firebaseのデータベースにも保存されます。</li>
         <li><strong>購入情報：</strong> アプリ内課金（消費型アイテム・非消費型アイテム・サブスクリプション）の購入・利用状況です。決済処理はすべてApple Inc.のシステムを通じて行われ、当開発者がクレジットカード情報等を直接取得することはありません。</li>
     </ul>
-
-    <h2>3. データの保存と外部送信について</h2>
-    <ul>
-        <li>ゲームの進行状況（風船の飛行データ、図鑑、アイテム等）は、ユーザーの端末内にのみ保存されます。</li>
-        <li>他のユーザーとの位置共有のため、<strong>ニックネーム・仮想風船の位置・見た目（画像名）・精霊図鑑の収集数（レベル表示用）</strong>のみが、Firebase（Google LLC）のデータベースに保存され、他の全ユーザーから閲覧可能な状態になります。これら以外の情報（手紙の内容や個人情報）が共有されることはありません。</li>
-        <li>精霊の返事を生成する際、手紙の本文・到着地点の住所・天気情報が、当アプリが運用するCloudflare Workers経由でGoogle Gemini APIに送信されます。これらの情報は返事の生成にのみ使用され、サーバー上に保存されることはありません。</li>
-        <li>実際の風データ・気象データの取得には、Open-Meteo（無料の気象データ提供サービス）を利用しています。この際に送信されるのは仮想風船の緯度経度のみであり、個人を特定する情報は含まれません。</li>
+    <ul class="en">
+        <li><strong>Nickname, avatar (emoji), age range, hobby tags, and bio:</strong> Profile information you optionally set. It's shown alongside your balloon on other users' maps, and to anyone you meet through the Correspondence feature (described below). None of this is linked to identifying information such as your real name or email address.</li>
+        <li><strong>Anonymous ID (Firebase Anonymous Authentication):</strong> Automatically generated the first time you open the app, so your balloon can be distinguished from other users' balloons. It is never linked to your name, email address, or other personal information.</li>
+        <li><strong>Virtual balloon location:</strong> The latitude and longitude of your virtual balloon, calculated from wind data. It does not reflect your actual location. This is stored in a Firebase (Google LLC) database so your balloon can be shown on other users' maps.</li>
+        <li><strong>Letters sent and received through Correspondence:</strong> Once two users who have "met" (by satisfying distance and flight-time conditions) both agree to correspond, the actual messages they exchange are delivered to the other user's device via the App's database (Firebase). The developer does not automatically read or make use of this content.</li>
+        <li><strong>In-game progress (balloon state, Spirit Collection progress, item counts, Memory Match event records, etc.):</strong> Generally stored only on your device. Only your Spirit Collection count (used to show your level) is also stored in the Firebase database, for ranking and map display purposes.</li>
+        <li><strong>Purchase information:</strong> Records of in-app purchases (consumable items, non-consumable items, subscriptions) and their usage. All payment processing is handled through Apple Inc.'s systems; the developer never directly obtains your credit card information.</li>
     </ul>
 
-    <h2>4. 通知について</h2>
-    <p>当アプリは、風船が飛行している間、ユーザーが設定した時刻に1日1回、ローカル通知（端末内で完結する通知）を送信します。これはApple標準の通知機能を利用したものであり、外部サーバーを経由しません。</p>
-
-    <h2>5. AI生成コンテンツについて</h2>
-    <p>当アプリはGoogle Gemini AIを使用して、「風の精霊」からの返事を自動生成します。</p>
-    <ul>
-        <li>生成される返事はフィクション（創作）であり、実在の人物・団体とは一切関係ありません。</li>
-        <li>当開発者はAIが生成したコンテンツの正確性・適切性について保証するものではありません。</li>
+    <h2><span class="ja">3. データの保存と外部送信について</span><span class="en">3. Data Storage and External Transmission</span></h2>
+    <ul class="ja">
+        <li>ゲームの進行状況（風船の飛行データ、図鑑、アイテム等）は、基本的にユーザーの端末内にのみ保存されます。</li>
+        <li>他のユーザーとの位置共有・出会いのため、<strong>ニックネーム・アバター・仮想風船の位置・見た目（画像名）・精霊図鑑の収集数（レベル表示用）</strong>が、Firebase（Google LLC）のデータベースに保存され、他の全ユーザーから閲覧可能な状態になります。</li>
+        <li>「文通してみる」を選んだユーザー同士が実際に文通を始めた場合、送り合う<strong>手紙の本文</strong>も、Firebaseのデータベースを経由して、相手ユーザーの端末に届けられます。この内容は、送信者・受信者以外の第三者や、当開発者が通常閲覧することはありません。</li>
+        <li>気象データ（風向き・風速）の取得には、Open-Meteo（気象データ提供サービス）を利用する場合があります。この際に送信されるのは仮想風船の緯度経度のみであり、個人を特定する情報は含まれません。</li>
+    </ul>
+    <ul class="en">
+        <li>Game progress (balloon flight data, Spirit Collection, items, etc.) is generally stored only on your device.</li>
+        <li>To share your position with, and enable encounters with, other users, your <strong>nickname, avatar, virtual balloon position, appearance (image name), and Spirit Collection count (for level display)</strong> are stored in a Firebase (Google LLC) database and visible to all other users.</li>
+        <li>If two users who selected "Start Corresponding" actually begin corresponding, the <strong>letter text</strong> they exchange is also delivered to the other user's device via the Firebase database. This content is not normally viewed by anyone other than the sender and recipient, including the developer.</li>
+        <li>Open-Meteo (a weather data provider) may be used to obtain wind data (direction and speed). Only your virtual balloon's latitude and longitude are sent for this purpose; no personally identifying information is included.</li>
     </ul>
 
-    <h2>6. アプリ内課金について</h2>
-    <p>当アプリでは、App Storeを介したアプリ内課金（消費型アイテム、非消費型の見た目・プラン、自動更新サブスクリプション）を提供しています。</p>
-    <ul>
+    <h2><span class="ja">4. 通知について</span><span class="en">4. Notifications</span></h2>
+    <p class="ja">当アプリは、風船が飛行している間、ユーザーが設定した時刻に1日1回、また神経衰弱イベントの開催時間（1日4回）に、ローカル通知（端末内で完結する通知）を送信します。これはApple標準の通知機能を利用したものであり、通知の内容自体が外部サーバーを経由することはありません。</p>
+    <p class="en">While your balloon is flying, the App sends one local notification per day at a time you choose, and additional local notifications for the Memory Match event (four times a day). These use Apple's standard notification system, and the notification content itself does not pass through an external server.</p>
+
+    <h2><span class="ja">5. アプリ内課金について</span><span class="en">5. In-App Purchases</span></h2>
+    <p class="ja">当アプリでは、App Storeを介したアプリ内課金（消費型アイテム、非消費型の見た目・プラン、自動更新サブスクリプション）を提供しています。</p>
+    <ul class="ja">
         <li>決済および購入情報の管理はすべてApple Inc.のシステムを通じて安全に行われます。当開発者がユーザーのクレジットカード情報や決済詳細を直接取得・保持することはありません。</li>
         <li>自動更新サブスクリプション（移動速度ブースト等）は、契約期間終了の24時間前までにキャンセルしない限り自動的に更新されます。解約はiOSの「設定」→「Apple ID」→「サブスクリプション」から行ってください。</li>
     </ul>
-
-    <h2>7. 第三者サービスについて</h2>
-    <p>当アプリは以下の第三者サービスを利用しています。</p>
-    <ul>
-        <li><strong>Google Gemini API（Google LLC）：</strong> 精霊の返事の自動生成に使用。<a href="https://policies.google.com/privacy" target="_blank">Googleプライバシーポリシー</a></li>
-        <li><strong>Cloudflare Workers（Cloudflare, Inc.）：</strong> AI生成リクエストの中継に使用。<a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Cloudflareプライバシーポリシー</a></li>
-        <li><strong>Firebase（Google LLC）：</strong> 匿名認証・他ユーザーとの風船位置共有に使用。<a href="https://firebase.google.com/support/privacy" target="_blank">Firebaseプライバシーポリシー</a></li>
-        <li><strong>Open-Meteo：</strong> 実在の気象データ（風向き・風速）の取得に使用。個人情報は送信されません。</li>
+    <p class="en">The App offers in-app purchases through the App Store (consumable items, non-consumable appearances/plans, and auto-renewing subscriptions).</p>
+    <ul class="en">
+        <li>All payment and purchase-record management is handled securely through Apple Inc.'s systems. The developer never directly obtains or retains your credit card information or payment details.</li>
+        <li>Auto-renewing subscriptions (such as speed boosts) renew automatically unless cancelled at least 24 hours before the end of the current period. To cancel, go to iOS Settings → [Your Name] → Subscriptions.</li>
     </ul>
 
-    <h2>8. 未成年者のご利用について</h2>
-    <p>当アプリは、ニックネーム機能を通じて他のユーザーに表示名が公開される仕組みを含みます。未成年者がご利用になる場合は、保護者の方の理解のもとでのご利用をお願いいたします。実名や個人が特定できる情報をニックネームに使用しないようご注意ください。</p>
+    <h2><span class="ja">6. 第三者サービスについて</span><span class="en">6. Third-Party Services</span></h2>
+    <p class="ja">当アプリは以下の第三者サービスを利用しています。</p>
+    <ul class="ja">
+        <li><strong>Firebase（Google LLC）：</strong> 匿名認証、他ユーザーとの風船位置共有、文通機能（手紙の送受信）、ランキング集計に使用。<a href="https://firebase.google.com/support/privacy" target="_blank">Firebaseプライバシーポリシー</a></li>
+        <li><strong>Open-Meteo：</strong> 気象データ（風向き・風速）の取得に使用する場合があります。個人情報は送信されません。</li>
+    </ul>
+    <p class="en">The App uses the following third-party services:</p>
+    <ul class="en">
+        <li><strong>Firebase (Google LLC):</strong> Used for anonymous authentication, sharing balloon positions with other users, the Correspondence feature (sending/receiving letters), and ranking aggregation. <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Privacy Policy</a></li>
+        <li><strong>Open-Meteo:</strong> May be used to obtain wind data (direction and speed). No personal information is sent.</li>
+    </ul>
 
-    <h2>9. プライバシーポリシーの変更</h2>
-    <p>当アプリは、法令の制定・改正やアプリのアップデートに伴い、本プライバシーポリシーを随時変更することがあります。重要な変更がある場合は、アプリのアップデート情報にてお知らせします。</p>
+    <h2><span class="ja">7. 未成年者のご利用について</span><span class="en">7. Use by Minors</span></h2>
+    <p class="ja">当アプリは、ニックネーム機能を通じて他のユーザーに表示名が公開される仕組みや、他のユーザーと実際にメッセージをやり取りする「文通機能」を含みます。未成年者がご利用になる場合は、保護者の方の理解のもとでのご利用をお願いいたします。実名や個人が特定できる情報をニックネーム・一言メッセージ・手紙の内容に使用しないようご注意ください。</p>
+    <p class="en">The App includes a nickname feature that displays your name to other users, and a Correspondence feature that lets you exchange actual messages with other users. If a minor uses the App, we ask that this be done with a parent or guardian's understanding. Please avoid using your real name or other identifying information in your nickname, bio, or letters.</p>
 
-    <h2>10. お問い合わせ</h2>
-    <p>当アプリにおける個人情報の取り扱いに関するお問い合わせは、以下のメールアドレスまたはApp Storeのサポート窓口よりご連絡ください。</p>
-    <p><strong>メール：</strong> <a href="mailto:ws.suzunoya@gmail.com">ws.suzunoya@gmail.com</a></p>
+    <h2><span class="ja">8. プライバシーポリシーの変更</span><span class="en">8. Changes to This Privacy Policy</span></h2>
+    <p class="ja">当アプリは、法令の制定・改正やアプリのアップデートに伴い、本プライバシーポリシーを随時変更することがあります。重要な変更がある場合は、アプリのアップデート情報にてお知らせします。</p>
+    <p class="en">The App may update this Privacy Policy from time to time to reflect changes in law or app updates. Significant changes will be announced through the app's update notes.</p>
+
+    <h2><span class="ja">9. お問い合わせ</span><span class="en">9. Contact</span></h2>
+    <p class="ja">当アプリにおける個人情報の取り扱いに関するお問い合わせは、以下のメールアドレスまたはApp Storeのサポート窓口よりご連絡ください。</p>
+    <p class="en">For questions about how the App handles personal information, please contact us at the email address below, or through the App Store's support channel.</p>
+    <p><strong><span class="ja">メール：</span><span class="en">Email: </span></strong> <a href="mailto:ws.suzunoya@gmail.com">ws.suzunoya@gmail.com</a></p>
 
     <hr style="margin: 50px 0; border: none; border-top: 2px solid #e0e0e0;">
 
-    <h1>利用規約</h1>
-    <p>本利用規約（以下、「本規約」といいます）は、「WindBalloon」（以下、「当アプリ」といいます）の利用条件を定めるものです。当アプリをご利用いただく前に、本規約をよくお読みください。当アプリをご利用いただいた時点で、本規約に同意いただいたものとみなします。</p>
+    <!-- ============ 利用規約 / Terms of Service ============ -->
+    <h1 class="ja">利用規約</h1>
+    <h1 class="en">Terms of Service</h1>
 
-    <h2>1. サービスの内容</h2>
-    <p>当アプリは、実在の気象データをもとに仮想の風船を飛ばし、届いた場所の「風の精霊」からAIが自動生成する返事を受け取るエンターテインメントサービスです。風船の位置は実在の風データに基づいて計算されますが、これはあくまでゲーム上の演出であり、実際の気象・郵便配達等を保証するものではありません。</p>
+    <p class="ja">本利用規約（以下、「本規約」といいます）は、「WindBalloon」（以下、「当アプリ」といいます）の利用条件を定めるものです。当アプリをご利用いただく前に、本規約をよくお読みください。当アプリをご利用いただいた時点で、本規約に同意いただいたものとみなします。</p>
+    <p class="en">These Terms of Service (the "Terms") set out the conditions for using "WindBalloon" (the "App"). Please read these Terms carefully before using the App. By using the App, you are deemed to have agreed to these Terms.</p>
 
-    <h2>2. 第三者サービスへの依存について</h2>
-    <p>当アプリはGoogle Gemini API、Cloudflare Workers、Firebase、Open-Meteoをはじめとする第三者サービスを利用しています。</p>
-    <ul>
+    <h2><span class="ja">1. サービスの内容</span><span class="en">1. Description of the Service</span></h2>
+    <p class="ja">当アプリは、気象データをもとに仮想の風船を飛ばし、届いた場所の「風の精霊」と出会うエンターテインメントサービスです。また、条件を満たした他のユーザーと出会い、文通（メッセージのやり取り）を楽しむこともできます。風船の位置は気象データに基づいて計算されますが、これはあくまでゲーム上の演出であり、実際の気象・郵便配達等を保証するものではありません。</p>
+    <p class="en">The App is an entertainment service in which you launch a virtual balloon guided by wind data and meet the "wind spirit" of wherever it arrives. You can also meet other users who satisfy certain conditions and enjoy Correspondence (exchanging messages) with them. While your balloon's position is calculated from wind data, this is purely a game mechanic and does not guarantee actual weather conditions or mail delivery.</p>
+
+    <h2><span class="ja">2. 第三者サービスへの依存について</span><span class="en">2. Reliance on Third-Party Services</span></h2>
+    <p class="ja">当アプリはFirebase、Open-Meteoをはじめとする第三者サービスを利用しています。</p>
+    <ul class="ja">
         <li>これらの第三者サービスの仕様変更・料金改定・サービス終了・障害等により、当アプリの一部または全部の機能が利用できなくなる場合があります。</li>
         <li>上記の理由による機能停止・品質低下について、当開発者は責任を負いかねます。</li>
         <li>サービスの継続・品質維持に努めますが、永続的な提供を保証するものではありません。</li>
     </ul>
+    <p class="en">The App relies on third-party services including Firebase and Open-Meteo.</p>
+    <ul class="en">
+        <li>Changes to these services' specifications or pricing, their discontinuation, or outages may make some or all of the App's features unavailable.</li>
+        <li>The developer is not responsible for service interruptions or reduced quality resulting from the above.</li>
+        <li>While we make efforts to maintain service continuity and quality, we do not guarantee that any service will be available indefinitely.</li>
+    </ul>
 
-    <h2>3. 共有される情報について</h2>
-    <p>当アプリでは、ニックネーム・仮想風船の位置・見た目・精霊図鑑の収集数（レベル）が、他の全ユーザーから閲覧可能な状態で共有されます。ユーザーは、この情報が公開されることに同意した上でニックネームを設定するものとします。実名や個人を特定できる情報をニックネームに使用しないでください。</p>
+    <h2><span class="ja">3. 共有される情報について</span><span class="en">3. Shared Information</span></h2>
+    <p class="ja">当アプリでは、ニックネーム・アバター・仮想風船の位置・見た目・精霊図鑑の収集数（レベル）が、他の全ユーザーから閲覧可能な状態で共有されます。また、文通機能を通じて、実際に出会ったユーザーとの間で手紙のやり取りが行われます。ユーザーは、これらの情報が公開・共有されることに同意した上でプロフィールを設定し、文通機能を利用するものとします。実名や個人を特定できる情報を、ニックネーム・一言メッセージ・手紙の内容に使用しないでください。</p>
+    <p class="en">In the App, your nickname, avatar, virtual balloon position, appearance, and Spirit Collection count (level) are shared and visible to all other users. Through the Correspondence feature, you may also exchange letters with users you've actually met. By setting up a profile and using the Correspondence feature, you agree that this information will be made public and shared. Please do not include your real name or other identifying information in your nickname, bio, or letters.</p>
 
-    <h2>4. アプリ内課金・サブスクリプションについて</h2>
-    <ul>
+    <h2><span class="ja">4. アプリ内課金・サブスクリプションについて</span><span class="en">4. In-App Purchases and Subscriptions</span></h2>
+    <ul class="ja">
         <li>当アプリのアプリ内課金はすべてApple Inc.のシステムを通じて処理されます。</li>
         <li>自動更新サブスクリプションは契約期間終了の24時間前までにキャンセルしない限り、自動的に更新されます。</li>
         <li>キャンセルはiOSの「設定」→「Apple ID」→「サブスクリプション」から行ってください。</li>
         <li>当開発者の都合によるサービス終了の場合を除き、購入済みの課金に対する返金は原則として行いません。返金が必要な場合はApple Inc.のサポートにお問い合わせください。</li>
         <li>第三者サービスの料金改定等により、課金内容・価格を変更する場合があります。価格変更の際は事前にお知らせします。</li>
     </ul>
+    <ul class="en">
+        <li>All in-app purchases in the App are processed through Apple Inc.'s systems.</li>
+        <li>Auto-renewing subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</li>
+        <li>To cancel, go to iOS Settings → [Your Name] → Subscriptions.</li>
+        <li>Except where the developer discontinues the service, purchases are generally non-refundable. If you need a refund, please contact Apple Inc. support.</li>
+        <li>Purchase content or pricing may change due to changes in third-party service costs. Any price changes will be announced in advance.</li>
+    </ul>
 
-    <h2>5. 禁止事項</h2>
-    <p>ユーザーは以下の行為を行ってはなりません。</p>
-    <ul>
+    <h2><span class="ja">5. 禁止事項</span><span class="en">5. Prohibited Conduct</span></h2>
+    <p class="ja">ユーザーは以下の行為を行ってはなりません。</p>
+    <ul class="ja">
         <li>当アプリのリバースエンジニアリング・改ざん・不正アクセス</li>
-        <li>他のユーザーに不快感を与えるニックネーム・手紙の内容の投稿</li>
+        <li>他のユーザーに不快感を与えるニックネーム・一言メッセージ・手紙の内容の投稿</li>
         <li>意図的に虚偽の位置情報を送信するなど、共有データを不正に操作する行為</li>
         <li>複数のアカウント（匿名ID）を作成して利用制限を回避する行為</li>
         <li>その他、法令または公序良俗に違反する行為</li>
     </ul>
-    <p>当開発者は、禁止事項に該当すると判断した場合、事前の通知なくユーザーのデータを削除する場合があります。</p>
+    <p class="ja">当開発者は、禁止事項に該当すると判断した場合、事前の通知なくユーザーのデータを削除する場合があります。</p>
+    <p class="en">Users must not do any of the following:</p>
+    <ul class="en">
+        <li>Reverse-engineer, tamper with, or gain unauthorized access to the App</li>
+        <li>Post nicknames, bios, or letter content that would offend other users</li>
+        <li>Manipulate shared data improperly, such as by intentionally sending false location data</li>
+        <li>Create multiple accounts (anonymous IDs) to circumvent usage restrictions</li>
+        <li>Engage in any other conduct that violates the law or public order and morals</li>
+    </ul>
+    <p class="en">If the developer determines that a user has violated any of the above, we may delete that user's data without prior notice.</p>
 
-    <h2>6. 免責事項</h2>
-    <ul>
-        <li>当アプリが提供する精霊からの返事は、AIによって生成されたフィクションであり、内容の正確性・適切性を保証するものではありません。</li>
+    <h2><span class="ja">6. 免責事項</span><span class="en">6. Disclaimer</span></h2>
+    <ul class="ja">
         <li>ユーザーが当アプリを利用することによって生じた損害について、当開発者は一切の責任を負いません。</li>
+        <li>他のユーザーとの文通を通じて生じたトラブルについて、当開発者は責任を負いかねます。</li>
         <li>当アプリの利用によって生じたデータの消失・破損について、当開発者は責任を負いかねます。</li>
     </ul>
+    <ul class="en">
+        <li>The developer bears no responsibility for any damages arising from your use of the App.</li>
+        <li>The developer is not responsible for disputes arising from correspondence with other users.</li>
+        <li>The developer is not responsible for any loss or corruption of data resulting from use of the App.</li>
+    </ul>
 
-    <h2>7. 利用規約の変更</h2>
-    <p>当開発者は、必要に応じて本規約を変更することがあります。重要な変更がある場合は、アプリのアップデート情報等にてお知らせします。変更後も当アプリをご利用いただいた場合、変更後の規約に同意いただいたものとみなします。</p>
+    <h2><span class="ja">7. 利用規約の変更</span><span class="en">7. Changes to These Terms</span></h2>
+    <p class="ja">当開発者は、必要に応じて本規約を変更することがあります。重要な変更がある場合は、アプリのアップデート情報等にてお知らせします。変更後も当アプリをご利用いただいた場合、変更後の規約に同意いただいたものとみなします。</p>
+    <p class="en">The developer may update these Terms as needed. Significant changes will be announced through the app's update notes. Continued use of the App after such changes constitutes agreement to the revised Terms.</p>
 
-    <h2>8. 準拠法・管轄裁判所</h2>
-    <p>本規約は日本法に準拠して解釈されます。当アプリに関して紛争が生じた場合は、当開発者の所在地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。</p>
+    <h2><span class="ja">8. 準拠法・管轄裁判所</span><span class="en">8. Governing Law and Jurisdiction</span></h2>
+    <p class="ja">本規約は日本法に準拠して解釈されます。当アプリに関して紛争が生じた場合は、当開発者の所在地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。</p>
+    <p class="en">These Terms are governed by and interpreted in accordance with the laws of Japan. Any disputes arising in connection with the App shall be subject to the exclusive jurisdiction of the court having jurisdiction over the developer's location, as the court of first instance.</p>
 
     <div class="footer">
-        <p>制定日：2026年7月12日</p>
+        <p class="ja">制定日：2026年7月12日</p>
+        <p class="en">Established: July 12, 2026</p>
         <p>&copy; 2026 SUZUNOYA All Rights Reserved.</p>
     </div>
 </div>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.toggle('lang-en', lang === 'en');
+    document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    localStorage.setItem('windballoon-privacy-lang', lang);
+  }
+  (function () {
+    var saved = localStorage.getItem('windballoon-privacy-lang');
+    if (saved) {
+      setLang(saved);
+    } else if (navigator.language && navigator.language.toLowerCase().indexOf('ja') !== 0) {
+      setLang('en');
+    }
+  })();
+</script>
 
 </body>
 </html>
